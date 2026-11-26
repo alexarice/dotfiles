@@ -44,6 +44,16 @@ lib.mkIf (lib.elem config.machine ["desktop" "framework"]) {
               };
             };
           };
+          mistral = {
+            api = "openai-chat";
+            url = "https://api.mistral.ai/v1";
+            key = "\${file:/home/alex/.mistral-key}";
+            models = {
+              "deepseek" = {
+                modelName = "deepseek-v4-1-flash-1017";
+              };
+            };
+          };
         };
         defaultModel = "elm/Qwen";
         chat = {
