@@ -116,6 +116,15 @@ lib.mkIf (lib.elem config.machine ["desktop" "framework"]) {
             };
           };
         };
+        agent = {
+          grug = {
+            mode = ["primary" "subagent"];
+            description = "The Grug Brained Developer - simplicity-focused, complexity-fearing pragmatist";
+            prompts = {
+              chat = builtins.readFile ./eca/agents/grug.md;
+            };
+          };
+        };
       };
 
       # ECA skill for elm-websearch
