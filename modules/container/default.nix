@@ -4,7 +4,7 @@
   lib,
   ...
 }: let
-  home = builtins.getEnv "HOME";
+  home = "/home/alex";
 in
   lib.mkIf (lib.elem config.machine ["desktop" "framework"]) {
     containers.container = {
