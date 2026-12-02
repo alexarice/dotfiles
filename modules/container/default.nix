@@ -52,6 +52,15 @@ in
               models = {
                 "deepseek" = {
                   modelName = "deepseek-v4-1-flash-1017";
+                  # modelName doesn't match ECA's built-in DeepSeek variant
+                  # patterns (deepseek-v4-pro / deepseek-v4-flash), so define them.
+                  # Mistral's endpoint rejects DeepSeek's `thinking` param
+                  # (422 extra_forbidden), so "off" is reasoning_effort none.
+                  variants = {
+                    "none".reasoning_effort = "none";
+                    high.reasoning_effort = "high";
+                    max.reasoning_effort = "max";
+                  };
                 };
               };
             };
@@ -118,8 +127,12 @@ in
             };
           };
           agent = {
+            code = {
+              variant = "high";
+            };
             grug = {
               mode = ["primary" "subagent"];
+              variant = "high";
               description = "The Grug Brained Developer - simplicity-focused, complexity-fearing pragmatist";
               prompts = {
                 chat = builtins.readFile ./eca/agents/grug.md;
