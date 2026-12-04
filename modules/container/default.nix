@@ -69,19 +69,6 @@ in
           chat = {
             defaultTrust = true;
           };
-          toolCall = {
-            approval = {
-              deny = {
-                git = {};
-                eca__git = {};
-                shell_command = {
-                  argsMatchers = {
-                    command = ["^.*\\bgit\\b.*"];
-                  };
-                };
-              };
-            };
-          };
           mcpServers = {
             arxiv = {
               command = "uvx";
