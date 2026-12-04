@@ -144,7 +144,7 @@ in
         };
         "${home}/research" = {
           hostPath = "${home}/research";
-          isReadOnly = true;
+          isReadOnly = false;
         };
         "${home}/scratch" = {
           hostPath = "${home}/scratch";
