@@ -4,11 +4,30 @@
 # Get the working directory (passed by eca-emacs)
 WORKDIR="${PWD}"
 
+# Both keys are required, so read them (and fail) before touching the
+# container.
+ELM_KEY_FILE="${HOME}/.elm-key"
+MISTRAL_KEY_FILE="${HOME}/.mistral-key"
+
+[[ -r "$ELM_KEY_FILE" && -s "$ELM_KEY_FILE" ]] ||
+    { echo "error: missing or empty key file: $ELM_KEY_FILE" >&2; exit 1; }
+[[ -r "$MISTRAL_KEY_FILE" && -s "$MISTRAL_KEY_FILE" ]] ||
+    { echo "error: missing or empty key file: $MISTRAL_KEY_FILE" >&2; exit 1; }
+
+# `$(< file)` drops the trailing newline.
+ELM_KEY=$(<"$ELM_KEY_FILE")
+MISTRAL_KEY=$(<"$MISTRAL_KEY_FILE")
+
 # Start container if not running
 if ! sudo /run/current-system/sw/bin/nixos-container status container | grep -q "up"; then
     echo "Starting container..."
     sudo /run/current-system/sw/bin/nixos-container start container
 fi
 
-# Run eca server in the container
-sudo /run/current-system/sw/bin/nixos-container run container -- sh -c "cd '$WORKDIR' && su alex -c 'direnv exec . eca server'"
+# The keys are handed to the container process only: nixos-container quotes
+# each argument itself, and `su alex` (no -l) keeps the environment, so the
+# values reach `eca` unchanged. Nothing is exported here and nothing is baked
+# into the store.
+sudo /run/current-system/sw/bin/nixos-container run container -- \
+    env ELM_KEY="$ELM_KEY" MISTRAL_KEY="$MISTRAL_KEY" \
+    sh -c "cd '$WORKDIR' && su alex -c 'direnv exec . eca server'"

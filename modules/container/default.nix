@@ -34,7 +34,10 @@ in
             elm = {
               api = "openai-chat";
               url = "https://elm.edina.ac.uk/api/v1";
-              key = "\${file:${home}/.elm-key}";
+              # Keys come from the environment so nothing secret lives in the
+              # container's filesystem: `eca-server-wrapper` forwards ELM_KEY
+              # and MISTRAL_KEY from the host into `eca server`.
+              key = "\${env:ELM_KEY}";
               models = {
                 "Qwen" = {
                   modelName = "Qwen/Qwen3.5-397B-A17B-FP8";
@@ -48,7 +51,7 @@ in
             mistral = {
               api = "openai-chat";
               url = "https://api.mistral.ai/v1";
-              key = "\${file:${home}/.mistral-key}";
+              key = "\${env:MISTRAL_KEY}";
               models = {
                 "deepseek" = {
                   modelName = "deepseek-v4-1-flash-1017";
@@ -84,7 +87,7 @@ in
               '';
               command = ''
                 curl -s -X POST 'https://elm.edina.ac.uk/api/v1/search' \
-                  -H 'Authorization: Bearer ''${file:${home}/.elm-key}' \
+                  -H 'Authorization: Bearer ''${env:ELM_KEY}' \
                   -H 'Content-Type: application/json' \
                   -d '{"q":"{{query}}","depth":"{{depth}}","maxResults":{{max_results}},"outputType":"searchResults"}'
               '';
