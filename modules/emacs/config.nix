@@ -91,6 +91,7 @@ in
                   "w" = "delete-other-windows";
                   "s" = "save-buffer";
                   "i" = "eca";
+                  "v" = "agent-shell-mistral-start-vibe";
                   "e" = "pp-eval-expression";
                 };
                 "xah-fly-command-map" = {
@@ -240,6 +241,40 @@ in
             magit = {
               enable = true;
               custom.magit-diff-visit-prefer-worktree = true;
+            };
+
+            agent-shell = lib.mkIf (lib.elem machine ["desktop" "framework"]) {
+              enable = true;
+              bind.agent-shell-mode-map."<tab>" = "agent-shell-cycle-session-mode";
+              # Bound to "v" in the xah-fly-keys leader map below. That
+              # declaration makes use-package autoload the bound commands from
+              # *its* file, so the autoload must already exist here (this entry
+              # sorts before xah-fly-keys) or pressing the key tries to load
+              # xah-fly-keys for a function it does not define.
+              commands = ["agent-shell-mistral-start-vibe"];
+              custom = {
+                agent-shell-mistral-acp-command = '''("vibe-acp-wrapper")'';
+                # agent-shell requires a key of its own (it exports
+                # MISTRAL_API_KEY to the agent process), so hand it a function
+                # that reads the host key file when a session starts: nothing
+                # secret reaches the store. Same value as
+                # `agent-shell-mistral-make-authentication', which cannot be
+                # called here because `:custom' runs before the package loads.
+                agent-shell-mistral-authentication = ''
+                  (list (cons :api-key
+                              (lambda ()
+                                (string-trim
+                                 (with-temp-buffer
+                                   (insert-file-contents (expand-file-name "~/.vibe-key"))
+                                   (buffer-string))))))
+                '';
+                agent-shell-chat-mode-enabled = false;
+                agent-shell-show-welcome-message = false;
+                agent-shell-header-style = "'text";
+              };
+              external-packages = [
+                (pkgs.writeShellScriptBin "vibe-acp-wrapper" (builtins.readFile ./bin/vibe-acp-wrapper))
+              ];
             };
 
             eca = lib.mkIf (lib.elem machine ["desktop" "framework"]) {

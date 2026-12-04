@@ -20,7 +20,7 @@ MISTRAL_KEY=$(<"$MISTRAL_KEY_FILE")
 
 # Start container if not running
 if ! sudo /run/current-system/sw/bin/nixos-container status container | grep -q "up"; then
-    echo "Starting container..."
+    echo "Starting container..." >&2
     sudo /run/current-system/sw/bin/nixos-container start container
 fi
 

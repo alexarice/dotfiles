@@ -542,6 +542,22 @@
         "url": "https://github.com/NixOS/nixpkgs/archive/eb9ceca17df2ea50a250b6b27f7bf6ab0186f198.tar.gz"
       }
     },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1796394088,
+        "narHash": "sha256-ltTB8lVW4oR+z7zhqgj5j/hp1+UFriWs5yV7SAbhY0A=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "ddf0725473cdf78f7613a2edee16e95c4585e872",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-stable": {
       "locked": {
         "lastModified": 1796214477,
@@ -720,6 +736,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_10",
+        "nixpkgs-master": "nixpkgs-master",
         "noctalia": "noctalia"
       }
     },
