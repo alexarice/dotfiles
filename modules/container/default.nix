@@ -27,6 +27,7 @@ in
           basedpyright
           texliveFull
           inputs.eca.packages."x86_64-linux".eca
+          elan
         ];
 
         hm.xdg.configFile."eca/config.json".text = builtins.toJSON {
