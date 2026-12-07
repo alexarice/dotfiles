@@ -1,11 +1,8 @@
 {
-  config,
-  lib,
   pkgs,
   inputs,
   ...
-}:
-lib.mkIf (lib.elem config.machine ["desktop" "framework" "wsl"]) {
+}: {
   overlays = [
     inputs.all-agda.overlay."x86_64-linux"
     (self: super: {

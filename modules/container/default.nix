@@ -18,16 +18,11 @@ in
 
         hm.home.packages = with pkgs; [
           bash
-          uv
-          ripgrep
           curl
-          nodejs
-          python315
-          ddgr
-          basedpyright
+          ripgrep
           texliveFull
+          typst
           inputs.eca.packages."x86_64-linux".eca
-          elan
         ];
 
         hm.xdg.configFile."eca/config.json".text = builtins.toJSON {

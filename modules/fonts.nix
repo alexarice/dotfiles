@@ -4,7 +4,7 @@
   pkgs,
   ...
 }:
-lib.mkIf (lib.elem config.machine ["desktop" "framework"]) {
+lib.mkIf (lib.elem config.machine ["desktop" "framework" "container"]) {
   fonts = {
     packages = with pkgs; [
       nerd-fonts.hack
