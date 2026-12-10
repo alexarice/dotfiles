@@ -47,6 +47,7 @@
     ];
 
     sessionPath = [
+      "$HOME/.local/bin"
       "$HOME/.cabal/bin"
       "$HOME/.cargo/bin"
       "$HOME/.cmake/bin"
