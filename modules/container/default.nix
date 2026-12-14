@@ -87,6 +87,10 @@ in
               command = "uvx";
               args = ["arxiv-mcp-server"];
             };
+            lean-beam = {
+              command = "lean-beam-mcp";
+              args = [];
+            };
           };
           customTools = {
             elm-websearch = {
