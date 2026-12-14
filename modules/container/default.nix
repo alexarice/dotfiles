@@ -61,6 +61,20 @@ in
                     max.reasoning_effort = "max";
                   };
                 };
+                "glm" = {
+                  modelName = "glm-5.3";
+                  # Same treatment as deepseek: Mistral's endpoint rejects the
+                  # `thinking` param, so map variants to reasoning_effort.
+                  variants = {
+                    low.reasoning_effort = "low";
+                    high.reasoning_effort = "high";
+                    max.reasoning_effort = "max";
+                  };
+                  limit = {
+                    context = 262144;
+                    output = 81920;
+                  };
+                };
               };
             };
           };
