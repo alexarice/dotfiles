@@ -78,7 +78,7 @@ in
               };
             };
           };
-          defaultModel = "mistral/deepseek";
+          defaultModel = "elm/Qwen";
           chat = {
             defaultTrust = true;
           };
