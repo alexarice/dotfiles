@@ -37,22 +37,6 @@ in
           ...
         }: {
           package = {
-            corfu = {
-              enable = true;
-              custom = {
-                corfu-auto = true;
-                corfu-quit-no-match = true;
-                corfu-auto-delay = 0;
-                corfu-auto-prefix = 3;
-                corfu-preselect = "'directory";
-                completion-styles = "'(basic)";
-              };
-              bind.corfu-map."RET" = "nil";
-              init = ''
-                (global-corfu-mode)
-              '';
-            };
-
             "c++-mode" = {
               enable = true;
               package = [];
@@ -512,6 +496,7 @@ in
             global-display-line-numbers-mode = true;
             column-number-mode = true;
             recentf-mode = true;
+            global-completion-preview-mode = true;
           };
 
           preamble = ''
